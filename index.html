@@ -359,6 +359,9 @@ a{color:inherit;}
 }
 .entry p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.9;max-width:36em;}
 .entry p + p{margin-top:12px;}
+.entry h3 a{text-decoration:none;}
+.entry h3 a:hover{color:var(--sprout);}
+.notes-more{margin:28px 0 0;}
 
 /* 問い合わせ */
 .mail{
@@ -400,7 +403,7 @@ a{color:inherit;}
   <header class="site-head">
     <a class="brand" href="/">Grain<em>·</em>Works</a>
     <nav class="head-nav">
-      <a class="head-link" href="#notes">気づきノート</a>
+      <a class="head-link" href="/notes">気づきノート</a>
       <a class="head-link" href="#contact">お問い合わせ</a>
     </nav>
   </header>
@@ -594,21 +597,20 @@ a{color:inherit;}
   <section class="section wrap reveal" id="notes">
     <p class="label">Notes</p>
     <h2>気づきノート</h2>
-    <p class="lead">案件の現場で拾った、管理会計とBIまわりの気づきを短く書き留めています。新しい記事が上に来ます。ほぼ毎日更新（したい）。</p>
-    <ol class="entries" id="entries">
-
-      <!-- ENTRY:START -->
+    <p class="lead">仕事の合間に考えたことを、短く書いています。平日はBI・管理会計まわりのコラム、週末はときどき三文小説。毎朝更新。</p>
+    <ol class="entries" id="latest">
+      <!-- LATEST:START -->
       <li class="entry">
         <div class="entry-meta">
           <span class="entry-date">2026.09.04</span>
           <span class="entry-tag">はじめに</span>
         </div>
-        <h3>気づきノート、はじめます。</h3>
-        <p>ダッシュボードの案件をやっていると、資料に残すほどではないけれど、忘れたくない気づきが日々出てきます。指標の定義をどう揃えたか、現場がどこで手を止めたか、競合ツールとの違いをどう説明したか——そういう小さな粒を、ここに書き留めていくことにしました。</p>
+        <h3><a href="/notes#n-20260904">気づきノート、はじめます。</a></h3>
+        <p>ダッシュボードの案件をやっていると、資料に残すほどではないけれど、忘れたくない気づきが日々出てきます。指標の定義をどう揃えたか、現場がどこで手を止めたか、競合ツールとの違いをどう説…</p>
       </li>
-      <!-- ENTRY:END -->
-
+      <!-- LATEST:END -->
     </ol>
+    <p class="notes-more"><a class="who-link" href="/notes">すべての記事を読む →</a></p>
   </section>
 
   <section class="section wrap reveal" id="who">

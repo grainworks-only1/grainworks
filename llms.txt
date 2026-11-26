@@ -18,6 +18,7 @@
 ## ページ
 - [トップ](https://grainworks-ten.vercel.app/)：サービス、進め方、よくある質問、問い合わせ
 - [プロフィール](https://grainworks-ten.vercel.app/me.html)：人柄、経歴、仕事以外のこと
+- [気づきノート](https://grainworks-ten.vercel.app/notes)：BI・管理会計まわりのコラム（毎朝更新）と、週末の三文小説
 
 ## 連絡先
 - メール：grain.works.ti@gmail.com

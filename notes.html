@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>気づきノート｜Grain Works</title>
+<meta name="description" content="Grain Works（石若貴士）の気づきノート。平日はBI・管理会計まわりのコラム、週末はときどき三文小説。毎朝更新。">
+<meta name="author" content="石若 貴士">
+<link rel="canonical" href="https://grainworks-ten.vercel.app/notes">
+<meta name="theme-color" content="#EDE8DC">
+<meta property="og:type" content="blog">
+<meta property="og:site_name" content="Grain Works">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://grainworks-ten.vercel.app/notes">
+<meta property="og:title" content="気づきノート｜Grain Works">
+<meta property="og:description" content="平日はBI・管理会計まわりのコラム、週末はときどき三文小説。毎朝更新。">
+<meta property="og:image" content="https://grainworks-ten.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1A17;
+  --ink-soft:#55504A;
+  --husk:#EDE8DC;
+  --paper:#F7F4EC;
+  --wheat:#C9A227;
+  --sprout:#6B8E4E;
+  --rule:#CFC6B4;
+
+  --disp:"Zen Old Mincho", serif;
+  --body:"Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  --mono:"IBM Plex Mono", monospace;
+
+  --pad:clamp(22px,5vw,64px);
+  --maxw:1060px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  margin:0;background:var(--husk);color:var(--ink);
+  font-family:var(--body);line-height:1.95;letter-spacing:.03em;
+  overflow-x:hidden;
+}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--sprout);outline-offset:3px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0;}
+.brand{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.1em;text-decoration:none;}
+.brand em{font-style:normal;color:var(--wheat);}
+.head-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+.head-link{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px;
+  color:var(--ink-soft);white-space:nowrap;
+}
+.head-link:hover{color:var(--sprout);border-color:var(--sprout);}
+
+.page-head{padding-top:clamp(52px,10vh,96px);padding-bottom:clamp(28px,5vh,44px);}
+.label{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--wheat);margin:0 0 10px;
+}
+.page-head h1{
+  font-family:var(--disp);font-weight:700;
+  font-size:clamp(28px,7vw,48px);line-height:1.4;letter-spacing:.03em;margin:0 0 20px;
+}
+.lead{max-width:37em;margin:0;color:var(--ink-soft);font-size:clamp(14.5px,3.7vw,16px);}
+
+.entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.entry{
+  padding:clamp(28px,5vw,40px) 0;
+  border-bottom:1px solid var(--rule);
+  display:grid;gap:10px;
+  scroll-margin-top:24px;
+}
+.entry-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.entry-date{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--wheat);}
+.entry-tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);
+  border:1px solid var(--rule);border-radius:999px;padding:3px 10px;
+}
+.entry h3{
+  font-family:var(--disp);font-weight:700;
+  font-size:clamp(18px,4.4vw,22px);line-height:1.6;margin:0;letter-spacing:.03em;
+}
+.entry p{margin:0;font-size:15px;color:var(--ink-soft);line-height:2;max-width:36em;}
+.entry p + p{margin-top:6px;}
+.entry:target{background:linear-gradient(90deg,rgba(201,162,39,.08),transparent 70%);}
+
+.back{margin:40px 0 0;}
+.back a{
+  font-weight:700;font-size:15px;text-decoration:none;
+  border-bottom:2px solid var(--sprout);padding-bottom:2px;
+}
+.back a:hover{color:var(--sprout);}
+
+.site-foot{
+  border-top:1px solid var(--rule);margin-top:clamp(52px,9vh,88px);padding:26px 0 40px;
+  display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--ink-soft);
+}
+.site-foot a{text-decoration:none;}
+.site-foot a:hover{color:var(--sprout);}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/">Grain<em>·</em>Works</a>
+    <nav class="head-nav">
+      <a class="head-link" href="/">トップ</a>
+      <a class="head-link" href="/#contact">お問い合わせ</a>
+    </nav>
+  </header>
+</div>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="label">Notes</p>
+    <h1>気づきノート</h1>
+    <p class="lead">仕事の合間に考えたことを、短く書いています。平日はBI・管理会計まわりのコラム、週末はときどき三文小説。毎朝更新、新しい記事が上に来ます。</p>
+  </header>
+
+  <ol class="entries" id="entries">
+<!-- NOTES:TOP -->
+      <!-- ENTRY:START -->
+      <li class="entry" id="n-20260904">
+        <div class="entry-meta">
+          <span class="entry-date">2026.09.04</span>
+          <span class="entry-tag">はじめに</span>
+        </div>
+        <h3>気づきノート、はじめます。</h3>
+        <p>ダッシュボードの案件をやっていると、資料に残すほどではないけれど、忘れたくない気づきが日々出てきます。指標の定義をどう揃えたか、現場がどこで手を止めたか、競合ツールとの違いをどう説明したか——そういう小さな粒を、ここに書き留めていくことにしました。</p>
+      </li>
+      <!-- ENTRY:END -->
+
+  </ol>
+
+  <p class="back"><a href="/">← Grain Works トップへ</a></p>
+</main>
+
+<div class="wrap">
+  <footer class="site-foot">
+    <span>© <span id="y">2026</span> Grain Works</span>
+    <a href="/me">中の人について</a>
+  </footer>
+</div>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
