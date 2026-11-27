@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""気づきノートに記事を1本追加し、トップの「最新3件」とsitemapを更新する。
+"""気づきノートに記事を1本追加し、トップの「最新の気づきノート」「最新3件」とsitemapを更新する。
 
 使い方:
   python3 tools/add_note.py --tag コラム --title "タイトル" --body-file body.txt [--date 2026-11-28]
@@ -22,6 +22,8 @@ SITEMAP = ROOT / "sitemap.xml"
 TOP_MARK = "<!-- NOTES:TOP -->"
 LATEST_START = "<!-- LATEST:START -->"
 LATEST_END = "<!-- LATEST:END -->"
+PICKUP_START = "<!-- PICKUP:START -->"
+PICKUP_END = "<!-- PICKUP:END -->"
 ENTRY_RE = re.compile(r"<!-- ENTRY:START -->(.*?)<!-- ENTRY:END -->", re.S)
 LATEST_COUNT = 3
 EXCERPT_LEN = 90
@@ -60,6 +62,25 @@ def parse_entries(notes_html):
     return out
 
 
+def replace_block(src, start, end, body):
+    if start not in src or end not in src:
+        sys.exit(f"index.html に {start} の目印が見つかりません")
+    pre, rest = src.split(start, 1)
+    _, post = rest.split(end, 1)
+    return pre + start + "\n" + body + "  " + end + post
+
+
+def build_pickup(e):
+    return (
+        f'  <a class="pickup" href="/notes#{e["id"]}">\n'
+        '    <span class="pickup-label">最新の気づきノート</span>\n'
+        f'    <span class="pickup-meta">{e["date"]} ・ {e["tag"]}</span>\n'
+        f'    <span class="pickup-title">{e["title"]}</span>\n'
+        '    <span class="pickup-go" aria-hidden="true">→</span>\n'
+        "  </a>\n"
+    )
+
+
 def refresh_index(entries):
     items = []
     for e in entries[:LATEST_COUNT]:
@@ -77,11 +98,10 @@ def refresh_index(entries):
             "      </li>\n"
         )
     src = INDEX.read_text(encoding="utf-8")
-    if LATEST_START not in src or LATEST_END not in src:
-        sys.exit("index.html に LATEST の目印が見つかりません")
-    pre, rest = src.split(LATEST_START, 1)
-    _, post = rest.split(LATEST_END, 1)
-    INDEX.write_text(pre + LATEST_START + "\n" + "".join(items) + "      " + LATEST_END + post, encoding="utf-8")
+    src = replace_block(src, LATEST_START, LATEST_END, "".join(items) + "    ")
+    if entries:
+        src = replace_block(src, PICKUP_START, PICKUP_END, build_pickup(entries[0]))
+    INDEX.write_text(src, encoding="utf-8")
 
 
 def touch_sitemap(date):
